@@ -58,7 +58,7 @@ The system uses a Random Forest classifier in the kernel and escalates uncertain
 - Traffic generation and attack simulation
 - Model deployment and performance evaluation
 
-### 2. [Networking Paper Projects](https://github.com/phoenix7joad/networking-paper-projects)
+### 2. [Networking Projects](https://github.com/phoenix7joad/networking-paper-projects)
 
 A collection of seven independent implementations inspired by recent research in network security, cloud observability, traffic classification, load balancing, and network optimization.
 
