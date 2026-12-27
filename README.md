@@ -33,7 +33,7 @@ I'm particularly interested in research involving network attack detection, clou
 
 ## Research Paper Implementations
 
-I independently implemented the following projects, drawing on published research papers. Each project includes its implementation, experimental setup, evaluation methodology, and observed limitations.
+I implemented the following projects, drawing on published research papers. Each project includes its implementation, experimental setup, evaluation methodology, and observed limitations.
 
 ### 1. [FlowSentry](https://github.com/phoenix7joad/flowsentry)
 
