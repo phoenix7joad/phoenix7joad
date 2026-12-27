@@ -35,7 +35,7 @@ I'm particularly interested in research involving network attack detection, clou
 
 I independently implemented the following projects, drawing on published research papers. Each project includes its implementation, experimental setup, evaluation methodology, and observed limitations.
 
-### 1. FlowSentry
+### 1. [FlowSentry](https://github.com/phoenix7joad/flowsentry)
 
 **Research foundations:** iGuard (ACM CoNEXT 2024) and AdaFlow (IFIP Networking 2024)
 
@@ -58,7 +58,7 @@ The system uses a Random Forest classifier in the kernel and escalates uncertain
 - Traffic generation and attack simulation
 - Model deployment and performance evaluation
 
-### 2. Networking Paper Projects
+### 2. [Networking Paper Projects](https://github.com/phoenix7joad/networking-paper-projects)
 
 A collection of seven independent implementations inspired by recent research in network security, cloud observability, traffic classification, load balancing, and network optimization.
 
@@ -66,13 +66,13 @@ Each implementation explores the core methodology of a research paper and evalua
 
 | Project | Research Paper | Implementation | Experimental Result |
 |---|---|---|---|
-| **StackScope** | PerfMon (ACM SoCC 2025) | Identifies which segment of the network path between two pods contributes to request latency. | Correctly identified the responsible segment for 97–98% of slow requests at 2% packet loss. |
-| **CrossDomain** | Cross-Domain Observability (IEEE CLOUD 2022) | Detects performance interference between pods and identifies the source of degradation. | Detected slowdowns 0.65 seconds after onset and traced them to the responsible pod. |
-| **SwitchForest** | iGuard (ACM CoNEXT 2024) | Implements lightweight attack detection using switch-compatible rules. | Reduced false positives to 1.5%, compared with 10.5% for a standard Isolation Forest, with limitations in HTTP flood detection. |
-| **FlowPhase** | AdaFlow (IFIP Networking 2024) | Classifies network flows using their initial packets. | Achieved an average F1-score of 0.984 after observing 2.4 packets per flow. |
-| **ProbeAuth** | P4Auth (IEEE/IFIP DSN 2025) | Implements authentication mechanisms to detect forged routing messages. | Forged messages reduced throughput from 19.9 to 8.8 Mbit/s, while authentication maintained approximately 20 Mbit/s. |
-| **LatencyLB** | DL3 (IEEE CNSM 2024) | Implements congestion-aware load balancing across network paths. | Achieved 38 ms p99 response latency compared with 76 ms using least-connections balancing. |
-| **NICPrep** | GLENFINNAN (ACM SIGCOMM NAIC 2026) | Explores packet-arrival-driven preprocessing of camera frames. | Reduced memory usage per frame from 230,400 bytes to under 2,000 bytes. |
+| **[StackScope](https://github.com/phoenix7joad/networking-paper-projects/tree/main/stackscope)** | PerfMon (ACM SoCC 2025) | Identifies which segment of the network path between two pods contributes to request latency. | Correctly identified the responsible segment for 97–98% of slow requests at 2% packet loss. |
+| **[CrossDomain](https://github.com/phoenix7joad/networking-paper-projects/tree/main/crossdomain)** | Cross-Domain Observability (IEEE CLOUD 2022) | Detects performance interference between pods and identifies the source of degradation. | Detected slowdowns 0.65 seconds after onset and traced them to the responsible pod. |
+| **[SwitchForest](https://github.com/phoenix7joad/networking-paper-projects/tree/main/switchforest)** | iGuard (ACM CoNEXT 2024) | Implements lightweight attack detection using switch-compatible rules. | Reduced false positives to 1.5%, compared with 10.5% for a standard Isolation Forest, with limitations in HTTP flood detection. |
+| **[FlowPhase](https://github.com/phoenix7joad/networking-paper-projects/tree/main/flowphase)** | AdaFlow (IFIP Networking 2024) | Classifies network flows using their initial packets. | Achieved an average F1-score of 0.984 after observing 2.4 packets per flow. |
+| **[ProbeAuth](https://github.com/phoenix7joad/networking-paper-projects/tree/main/probeauth)** | P4Auth (IEEE/IFIP DSN 2025) | Implements authentication mechanisms to detect forged routing messages. | Forged messages reduced throughput from 19.9 to 8.8 Mbit/s, while authentication maintained approximately 20 Mbit/s. |
+| **[LatencyLB](https://github.com/phoenix7joad/networking-paper-projects/tree/main/latencylb)** | DL3 (IEEE CNSM 2024) | Implements congestion-aware load balancing across network paths. | Achieved 38 ms p99 response latency compared with 76 ms using least-connections balancing. |
+| **[NICPrep](https://github.com/phoenix7joad/networking-paper-projects/tree/main/nicprep)** | GLENFINNAN (ACM SIGCOMM NAIC 2026) | Explores packet-arrival-driven preprocessing of camera frames. | Reduced memory usage per frame from 230,400 bytes to under 2,000 bytes. |
 
 **Technologies:** `Python` `C` `eBPF` `Linux Network Namespaces` `tc` `tcpdump` `iperf3` `Scikit-learn`
 
@@ -88,7 +88,7 @@ Each implementation explores the core methodology of a research paper and evalua
 - Statistical evaluation and experimental reproducibility
 - Understanding network performance under packet loss and interference
 
-### 3. Mini Transformer
+### 3. [Mini Transformer](https://github.com/phoenix7joad/mini-transformer)
 
 **Research Paper:** Attention Is All You Need (NeurIPS 2017)
 
@@ -117,7 +117,7 @@ The model contains 799,360 parameters and is trained on Shakespeare's text using
 
 ## Applications & Research-Oriented Projects
 
-### RiskTwin
+### [RiskTwin](https://github.com/phoenix7joad/risktwin)
 
 **Status:** Team Project — In Progress
 
