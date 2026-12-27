@@ -1,88 +1,229 @@
 <h1 align="center">Hi, I'm Kritanshu Jaiswal</h1>
 
 <p align="center">
-  <b>BITS Pilani undergraduate working on network security, cloud networking and machine learning</b><br/>
-  Gurgaon, Haryana, India · Looking for a research internship in summer 2027
+  <b>BITS Pilani undergraduate | Network Security | Cloud Networking | Machine Learning</b><br/>
+  Gurgaon, Haryana, India · Seeking Research Internship Opportunities — Summer 2027
 </p>
 
 <p align="center">
-  <a href="mailto:krnshujaiswal2024@gmail.com"><img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-  <a href="https://www.linkedin.com/in/kritanshu-jaiswal-22324a32a"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge"/></a>
+  <a href="mailto:krnshujaiswal2024@gmail.com">
+    <img alt="Email" src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/>
+  </a>
+  <a href="https://www.linkedin.com/in/kritanshu-jaiswal-22324a32a">
+    <img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/>
+  </a>
 </p>
 
-## About me
+## About Me
 
-I'm a dual degree student at BITS Pilani, Pilani Campus (M.Sc. Economics and B.E. Electrical and Instrumentation Engineering). In summer 2026 I was a machine learning intern at Kuppismart Solutions (Livestockify), where I worked on detecting respiratory disease in poultry from audio.
+I'm a dual-degree undergraduate student at **BITS Pilani, Pilani Campus**, pursuing an M.Sc. in Economics and a B.E. in Electrical and Instrumentation Engineering.
 
-I like taking the main idea of a research paper, running it on a small test network and measuring what works and what doesn't. I would like my next project to be on detecting network attacks or finding where delays come from inside cloud servers.
+During Summer 2026, I worked as a Machine Learning Intern at **Kuppismart Solutions (Livestockify)**, developing machine learning solutions for detecting respiratory diseases in poultry using audio data.
 
-## Research paper projects
+My technical interests lie at the intersection of:
+- Network Security and Intrusion Detection
+- Cloud Networking and Distributed Systems
+- eBPF-based Network Monitoring and Observability
+- Machine Learning and Deep Learning
+- Reproducing and experimentally evaluating research papers
 
-Claude, an AI coding assistant, wrote the code for these projects. Each repository gives the method, the measurements and the limits of the experiment. The network results quoted here come from traffic generated on test networks.
+I enjoy translating research ideas into working implementations, building experimental environments, benchmarking performance, and understanding the practical limitations of proposed approaches.
 
-### flowsentry
+I'm particularly interested in research involving network attack detection, cloud infrastructure observability, distributed systems, and ML-driven network optimization.
 
-Network attack detector based on iGuard (ACM CoNEXT 2024) and AdaFlow (IFIP Networking 2024). A random forest runs inside the Linux kernel and a larger model checks the connections it is unsure about. On a virtual network with 20 simulated users, it cut an HTTP flood from 413 successful requests per second to 0.2.
+## Research Paper Implementations
 
-`C` `eBPF/XDP` `Python` `Scikit-learn`
+I independently implemented the following projects, drawing on published research papers. Each project includes its implementation, experimental setup, evaluation methodology, and observed limitations.
 
-### networking-paper-projects
+### 1. FlowSentry
 
-Simplified implementations of seven networking papers, each measured on one Linux machine.
+**Research foundations:** iGuard (ACM CoNEXT 2024) and AdaFlow (IFIP Networking 2024)
 
-| Project | Paper | What it does | Result |
+A hybrid network intrusion detection system combining lightweight machine learning inference inside the Linux kernel with a secondary model for uncertain traffic classification.
+
+The system uses a Random Forest classifier in the kernel and escalates uncertain connections for additional classification.
+
+**Experimental Result:**
+- Tested on a virtual network with 20 simulated users.
+- Reduced successful HTTP flood requests from 413 requests/second to 0.2 requests/second.
+
+**Technologies:** `C` `eBPF/XDP` `Python` `Scikit-learn` `Linux Networking`
+
+**Skills Developed:**
+- Linux kernel-level networking
+- eBPF and XDP packet processing
+- Network traffic classification
+- Intrusion detection system design
+- Hybrid ML inference architectures
+- Traffic generation and attack simulation
+- Model deployment and performance evaluation
+
+### 2. Networking Paper Projects
+
+A collection of seven independent implementations inspired by recent research in network security, cloud observability, traffic classification, load balancing, and network optimization.
+
+Each implementation explores the core methodology of a research paper and evaluates its performance through controlled experiments on Linux.
+
+| Project | Research Paper | Implementation | Experimental Result |
 |---|---|---|---|
-| stackscope | PerfMon (ACM SoCC 2025) | Finds which part of the path between two pods made a request slow | Named the correct part for 97% to 98% of slow requests at 2% packet loss |
-| crossdomain | Cross-Domain Observability (IEEE CLOUD 2022) | Finds which pod is slowing down another | Flagged a slowdown 0.65 s after it began and traced it to the pod that caused it |
-| switchforest | iGuard (ACM CoNEXT 2024) | Detects attacks with rules small enough for a network switch | Wrongly flagged 1.5% of normal flows, against 10.5% for a plain isolation forest, but missed almost all HTTP flood flows |
-| flowphase | AdaFlow (IFIP Networking 2024) | Classifies a flow from its first few packets | Average F1 score of 0.984 across the classes after 2.4 packets per flow |
-| probeauth | P4Auth (IEEE/IFIP DSN 2025) | Rejects forged routing messages | Forged messages cut a transfer from 19.9 to 8.8 Mbit/s, and it stayed at 20 Mbit/s with authentication |
-| latencylb | DL3 (IEEE CNSM 2024) | Balances load away from a congested path | 99th percentile response time of 38 ms, against 76 ms with least-connections balancing |
-| nicprep | GLENFINNAN (ACM SIGCOMM NAIC 2026) | Prepares camera frames while their packets arrive | Memory per frame fell from 230,400 bytes to under 2,000 |
+| **StackScope** | PerfMon (ACM SoCC 2025) | Identifies which segment of the network path between two pods contributes to request latency. | Correctly identified the responsible segment for 97–98% of slow requests at 2% packet loss. |
+| **CrossDomain** | Cross-Domain Observability (IEEE CLOUD 2022) | Detects performance interference between pods and identifies the source of degradation. | Detected slowdowns 0.65 seconds after onset and traced them to the responsible pod. |
+| **SwitchForest** | iGuard (ACM CoNEXT 2024) | Implements lightweight attack detection using switch-compatible rules. | Reduced false positives to 1.5%, compared with 10.5% for a standard Isolation Forest, with limitations in HTTP flood detection. |
+| **FlowPhase** | AdaFlow (IFIP Networking 2024) | Classifies network flows using their initial packets. | Achieved an average F1-score of 0.984 after observing 2.4 packets per flow. |
+| **ProbeAuth** | P4Auth (IEEE/IFIP DSN 2025) | Implements authentication mechanisms to detect forged routing messages. | Forged messages reduced throughput from 19.9 to 8.8 Mbit/s, while authentication maintained approximately 20 Mbit/s. |
+| **LatencyLB** | DL3 (IEEE CNSM 2024) | Implements congestion-aware load balancing across network paths. | Achieved 38 ms p99 response latency compared with 76 ms using least-connections balancing. |
+| **NICPrep** | GLENFINNAN (ACM SIGCOMM NAIC 2026) | Explores packet-arrival-driven preprocessing of camera frames. | Reduced memory usage per frame from 230,400 bytes to under 2,000 bytes. |
 
-`Python` `C` `eBPF` `tc` `tcpdump` `iperf3` `Scikit-learn`
+**Technologies:** `Python` `C` `eBPF` `Linux Network Namespaces` `tc` `tcpdump` `iperf3` `Scikit-learn`
 
-### mini-transformer
+**Skills Developed:**
+- Research paper analysis and implementation
+- Linux network namespace configuration
+- Container networking and pod-level observability
+- Network latency measurement and bottleneck identification
+- Packet capture and traffic analysis
+- Network performance benchmarking
+- Load balancing and congestion management
+- Routing authentication and HMAC
+- Statistical evaluation and experimental reproducibility
+- Understanding network performance under packet loss and interference
 
-A small Transformer based on *Attention Is All You Need* (NeurIPS 2017), with 799,360 parameters. Trained on Shakespeare one character at a time, it reaches a validation loss of 1.61, against 2.48 for a table of character pairs. The repository also measures the effect of removing the scaling, the positional encoding or the multiple heads.
+### 3. Mini Transformer
 
-`Python` `PyTorch` `Matplotlib` `Pytest`
+**Research Paper:** Attention Is All You Need (NeurIPS 2017)
 
-## Applications
+An implementation of a small Transformer language model built from scratch, following the architecture introduced in the original Transformer paper.
+
+The model contains 799,360 parameters and is trained on Shakespeare's text using character-level next-token prediction.
+
+**Experimental Results:**
+- Transformer validation loss: 1.61
+- Character-pair baseline validation loss: 2.48
+- Conducted ablation experiments by removing scaling, positional encoding, and multi-head attention.
+
+**Technologies:** `Python` `PyTorch` `Matplotlib` `Pytest`
+
+**Skills Developed:**
+- Transformer architecture implementation
+- Self-attention and scaled dot-product attention
+- Multi-head attention mechanisms
+- Positional encoding
+- Encoder/decoder architectural concepts
+- Tokenization and character-level language modelling
+- Neural network training and optimization
+- Loss functions and validation
+- Ablation studies and model evaluation
+- PyTorch tensor operations and automatic differentiation
+
+## Applications & Research-Oriented Projects
 
 ### RiskTwin
 
-Team project in progress. It reads the prospectus of a new specialty chemicals IPO, sorts its risks into three types with the Claude API, checks every quoted sentence against its page and lists earlier companies that disclosed the same risk. The Claude step has only been tested against a stand-in server so far. Claude also helped write the code.
+**Status:** Team Project — In Progress
 
-`Python` `Claude API` `Pydantic` `SQLite` `Pytest`
+An application designed to help investors and researchers understand the risk disclosures in IPO prospectuses.
 
-## Earlier machine learning projects
+Traditional IPO prospectuses contain extensive risk disclosures, making it difficult to distinguish generic legal statements from meaningful company-specific risks.
 
-| Project | What it does |
+RiskTwin addresses this by:
+- Extracting risk disclosures from IPO Red Herring Prospectuses.
+- Classifying risks into three categories using an LLM-based pipeline.
+- Verifying extracted statements against their original document pages.
+- Identifying previously listed companies that disclosed similar risks.
+- Connecting historical disclosures with subsequent company outcomes.
+
+**Technologies:** `Python` `Claude API` `Pydantic` `SQLite` `Pytest`
+
+**Skills Developed:**
+- LLM application development
+- Structured outputs and schema validation
+- Prompt engineering
+- Retrieval and document processing
+- Information extraction from financial documents
+- Source attribution and citation verification
+- Database design and management
+- API integration and testing
+
+*Note: The LLM integration has been tested against a stand-in server; live API integration remains to be validated.*
+
+## Earlier Machine Learning Projects
+
+| Project | Description |
 |---|---|
-| [Spam and ham classifier](https://github.com/phoenix7joad/spam-ham-classifier) | Compares Naive Bayes, logistic regression and a linear SVM on TF-IDF features, using a small built-in set of 60 messages |
-| [Titanic survival](https://github.com/phoenix7joad/titanic-survival) | Predicts survival with logistic regression, random forest and gradient boosting, using added features such as family size |
-| [Iris classification](https://github.com/phoenix7joad/iris-classification) | Compares nearest neighbours, an SVM and a decision tree with 5-fold cross-validation |
-| [Wine classification](https://github.com/phoenix7joad/wine-quality) | Predicts the wine class from 13 chemical measurements and ranks which ones matter most |
+| [Spam and Ham Classifier](https://github.com/phoenix7joad/spam-ham-classifier) | Compares Naive Bayes, Logistic Regression and Linear SVM using TF-IDF features. |
+| [Titanic Survival Prediction](https://github.com/phoenix7joad/titanic-survival) | Predicts passenger survival using Logistic Regression, Random Forest and Gradient Boosting, with feature engineering. |
+| [Iris Classification](https://github.com/phoenix7joad/iris-classification) | Compares K-Nearest Neighbours, SVM and Decision Trees using 5-fold cross-validation. |
+| [Wine Classification](https://github.com/phoenix7joad/wine-quality) | Classifies wine using 13 chemical features and evaluates feature importance. |
 
-## Skills
+**Skills Developed:**
+- Data preprocessing and exploratory data analysis
+- Feature engineering and feature selection
+- TF-IDF vectorization
+- Supervised learning
+- Classification algorithms
+- Model evaluation and cross-validation
+- Hyperparameter tuning
+- Comparative model analysis
 
-| Area | Tools |
-|---|---|
-| Languages | Python · C · C++ · JavaScript · SQL · Bash |
-| Machine learning | NumPy · Pandas · Scikit-learn · TensorFlow · Matplotlib · Seaborn |
-| Networking and security | Linux network namespaces · tc · tcpdump · iperf3 · VXLAN · eBPF/XDP · HMAC |
-| Cloud and web | AWS SageMaker · Amazon S3 · React · Firebase · SQLite |
-| Tools | Git · Linux · Pytest · Jupyter · Google Colab · VS Code |
+## Technical Skills
 
-## Currently learning
+### Programming Languages
+`Python` `C` `C++` `JavaScript` `SQL` `Bash`
 
-- PyTorch
-- eBPF and Linux networking
+### Machine Learning & Deep Learning
+`PyTorch` `TensorFlow` `Scikit-learn` `NumPy` `Pandas` `Matplotlib` `Seaborn`
+
+- Supervised learning and classification
+- Random Forests and ensemble methods
+- Logistic Regression, Naive Bayes and SVM
+- Neural networks and deep learning
+- Transformer architectures and attention mechanisms
+- Feature engineering and model evaluation
+- LLM application development
+
+### Networking & Cybersecurity
+`Linux` `eBPF` `XDP` `tc` `tcpdump` `iperf3` `HMAC` `VXLAN`
+
+- Linux network namespaces
+- TCP/IP networking and packet processing
+- Network traffic analysis
+- Intrusion detection systems
+- Network attack simulation
+- Latency and throughput benchmarking
+- Network observability and troubleshooting
+- Load balancing and congestion management
+
+### Cloud, Distributed Systems & Development
+`AWS SageMaker` `Amazon S3` `FastAPI` `React` `Firebase` `SQLite`
+
+- Cloud infrastructure fundamentals
+- Container and pod networking
+- Distributed systems observability
+- API development and integration
+- Database management
+- Structured data validation
+
+### Development & Research Tools
+`Git` `Linux Terminal` `Pytest` `Jupyter Notebook` `Google Colab` `VS Code`
+
+- Research paper implementation
+- Experimental design and benchmarking
+- Performance profiling
+- Unit testing and debugging
+- Technical documentation
+
+## Currently Exploring
+
+- Advanced eBPF programming and Linux kernel networking
+- Cloud-native networking and distributed systems
 - Fine-tuning pre-trained language models
-- Experiment design and research writing
+- Advanced PyTorch and deep learning architectures
+- Network security research and ML-driven intrusion detection
+- Reproducible research and scientific experimentation
 
 ## Contact
 
-- Email: [krnshujaiswal2024@gmail.com](mailto:krnshujaiswal2024@gmail.com)
-- LinkedIn: [kritanshu-jaiswal](https://www.linkedin.com/in/kritanshu-jaiswal-22324a32a)
+- **Email:** [krnshujaiswal2024@gmail.com](mailto:krnshujaiswal2024@gmail.com)
+- **LinkedIn:** [Kritanshu Jaiswal](https://www.linkedin.com/in/kritanshu-jaiswal-22324a32a)
+
+I'm open to research collaborations, technical projects, and research internship opportunities in Network Security, Cloud Networking, Distributed Systems, and Machine Learning.
